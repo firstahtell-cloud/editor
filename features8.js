@@ -59,7 +59,7 @@ setInterval(() => { if (coverCtx && dirty) saveCover(true); }, 10000);
 { const _mi = menuItems; menuItems = function () {
   if (!coverCtx) return _mi.apply(this, arguments);
   if (cvTextOnly) return [{ icon: '𝐓', label: 'Düz metin', act: () => addCoverText(-1) }, { sep: 1 }, ...COVER_TEXT.map(([n], i) => ({ icon: '𝐓', label: n, act: () => addCoverText(i) }))];
-  const ex = extraMenuItems().filter(x => /Şekil|Çıkartma|Netlik/.test(x.label || ''));
+  const ex = extraMenuItems().filter(x => /Şekil|Çıkartma|Netlik|Sansür/.test(x.label || ''));
   return [
     { icon: '𝐓', label: 'Metin', sub: [{ icon: '𝐓', label: 'Düz metin', act: () => addCoverText(-1) }, { sep: 1 }, ...COVER_TEXT.map(([n], i) => ({ icon: '𝐓', label: n, act: () => addCoverText(i) }))] },
     { icon: '🎞', label: 'Videodan kare', act: pickVideoFrame },
@@ -87,11 +87,12 @@ async function addImageFile(path, name, opts = {}) {
   if (opts.bottom) ids.push(c.id); else ids.unshift(c.id);
   proj.layers = ids; refreshAll(); return c;
 }
-async function pickVideoFrame() {
+async function pickVideoFrame(onPick, startM) {
+  if (typeof onPick !== 'function') onPick = null;
   const vids = library.filter(m => m.kind === 'video');
   if (!vids.length) return dialog({ title: 'Videodan kare', text: 'Dolapta video yok. Önce bir video ekle.', buttons: [{ label: 'Tamam', v: 'ok', cls: 'primary' }] });
-  let cur = vids[0], t = Math.min(1, (cur.dur || 1) / 2), url = null, seq = 0;
-  const html = `<div class="vfp"><div class="vfl">${vids.map((m, i) => `<div class="vfi${i ? '' : ' on'}" data-i="${i}">${m.thumb ? `<img src="${m.thumb}">` : '<div class="impic">▣</div>'}<span>${esc(m.alias || m.name)}</span></div>`).join('')}</div>
+  let cur = (startM && vids.find(v => v.id === startM.id)) || vids[0], t = Math.min(1, (cur.dur || 1) / 2), url = null, seq = 0;
+  const html = `<div class="vfp"><div class="vfl">${vids.map((m, i) => `<div class="vfi${m === cur ? ' on' : ''}" data-i="${i}">${m.thumb ? `<img src="${m.thumb}">` : '<div class="impic">▣</div>'}<span>${esc(m.alias || m.name)}</span></div>`).join('')}</div>
     <div class="vfr"><div class="vfimg"><img id="vfImg"></div><div class="row"><label>Zaman</label><input id="vfT" type="range" min="0" max="1" step="0.001" value="0"><span id="vfTv"></span></div>
     <div class="vfnav"><button id="vfPrev" title="Önceki kare">◀ 1 kare</button><button id="vfNext" title="Sonraki kare">1 kare ▶</button></div></div></div>`;
   const pr = dialog({ title: 'Videodan kare seç', html, wide: true, buttons: [{ label: 'İptal', v: 'cancel', cls: 'ghost' }, { label: 'Bu kareyi kullan', v: 'ok', cls: 'primary' }] });
@@ -110,6 +111,7 @@ async function pickVideoFrame() {
   if (r.v !== 'ok') return;
   status('Kare alınıyor…'); const p = await window.api.vidStill({ p: cur.path, t: Math.round(t * 30) / 30 }); status('');
   if (!p) return status('Kare alınamadı');
+  if (onPick) return onPick(p, `${cur.alias || cur.name} · ${fmt(t)}`);
   await addImageFile(p, `${cur.alias || cur.name} · ${fmt(t)}`, { bottom: true, p: { fit: 'cover' } });
 }
 
@@ -166,21 +168,7 @@ async function exportCoverJpg() {
   $('#cvText').onclick = e => { e.stopPropagation(); const r = e.currentTarget.getBoundingClientRect(); cvTextOnly = true; try { openAddMenu(r.left + 40, r.bottom + 18); } finally { cvTextOnly = false; } };
 })();
 // Açılış ekranında "Kapaklar" bölümü
-{ const _sh = showHome; showHome = async function () {
-  const r = await _sh.apply(this, arguments);
-  let G = $('#coverGrid');
-  if (!G) { const h = document.createElement('div'); h.className = 'hsub cvh'; h.innerHTML = 'Kapaklar <button id="hNewShorts">+ Shorts kapağı</button><button id="hNewYt">+ YouTube kapağı</button>'; $('#projGrid').after(h); G = document.createElement('div'); G.id = 'coverGrid'; h.after(G); $('#hNewShorts').onclick = () => newFileCover('shorts'); $('#hNewYt').onclick = () => newFileCover('yt'); }
-  const list = await window.api.coverList(); G.innerHTML = list.length ? '' : '<div class="hempty">Henüz kapak yok.</div>';
-  for (const p of list) {
-    const d = document.createElement('div'); d.className = 'pc cvc ' + p.kind;
-    d.innerHTML = `<div class="pt">${p.thumb ? `<img src="${p.thumb}">` : ''}</div><div class="pn"></div><div class="pd"></div><button class="px" title="Sil">×</button>`;
-    d.querySelector('.pn').textContent = p.name; d.querySelector('.pd').textContent = (p.kind === 'yt' ? 'YouTube · ' : 'Shorts · ') + new Date(p.updated).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
-    d.onclick = () => openFileCover(p.id);
-    d.querySelector('.px').onclick = async e => { e.stopPropagation(); const q = await dialog({ title: 'Kapak silinsin mi?', text: `“${p.name}” silinecek.`, buttons: [{ label: 'İptal', v: 'c', cls: 'ghost' }, { label: 'Sil', v: 'd', cls: 'primary' }] }); if (q.v === 'd') { await window.api.coverDelete(p.id); showHome(); } };
-    G.appendChild(d);
-  }
-  return r;
-}; }
+// Kapaklar artık ana ekranda listelenmiyor (Genel Editör 4.5); video editöründeki Kapak düğmesinden açılır.
 if (!inEditor()) showHome();
 
 // ---- Kapak metin stilleri Özellikler'deki "Hazır stil" listesinde de; görsel en/boy alanları ----
@@ -221,7 +209,8 @@ async function captureProjFrame(pd, t, hideText, outH) {
   finally { exporting = ex; back(); }
   return o;
 }
-async function pickProjectFrame() {
+async function pickProjectFrame(onPick) {
+  if (typeof onPick !== 'function') onPick = null;
   const srcs = [];
   if (coverCtx && coverCtx.owner === 'proj') srcs.push({ id: '__cur', name: (coverCtx.stash.curName || 'Bu proje') + ' (bu proje)', get: async () => coverCtx.stash.proj });
   for (const p of await window.api.projList()) if (!(coverCtx && coverCtx.owner === 'proj' && p.id === coverCtx.stash.curId)) srcs.push({ id: p.id, name: p.name, thumb: p.thumb, get: async () => (await window.api.projLoad(p.id))?.proj });
@@ -254,6 +243,7 @@ async function pickProjectFrame() {
   for (const k of [...vf.keys()]) if (k.endsWith(':x')) { vf.delete(k); window.api.vidClose(k); }
   const png = await new Promise(rs => c.toBlob(rs, 'image/png'));
   const path = await window.api.bgSavePng(new Uint8Array(await png.arrayBuffer())); status('');
+  if (onPick) return onPick(path, `${cur.name} · ${fmt(t)}`);
   await addImageFile(path, `${cur.name} · ${fmt(t)}`, { bottom: true, p: { fit: 'contain', bgBlur: true } });
 }
 (() => {

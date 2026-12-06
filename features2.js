@@ -110,7 +110,7 @@ function applyFocus(c2, list, t, preview, ks) {
     if (preview) fcMc.setTransform(VIEW.s, 0, 0, VIEW.s, VIEW.ox, VIEW.oy); else fcMc.setTransform(ks, 0, 0, ks, 0, 0);
     fcMc.translate(W / 2 + g.x + T.dx, H / 2 + g.y + T.dy); fcMc.rotate((g.r + T.dr) * Math.PI / 180); fcMc.scale(g.s * T.ds, g.s * T.ds);
     const fe = (+p.feather || 0) * Math.min(p.w, p.h) * 0.35 * g.s * ks;
-    fcMc.filter = fe > 0.5 ? `blur(${fe.toFixed(1)}px)` : 'none'; fcMc.fillStyle = '#fff'; focusPath(fcMc, p); fcMc.fill(); fcMc.filter = 'none';
+    fcMc.filter = fe > 0.5 ? `blur(${fe.toFixed(1)}px)` : 'none'; fcMc.fillStyle = '#fff'; if (typeof focusShape === 'function') focusShape(fcMc, c, p); else { focusPath(fcMc, p); fcMc.fill(); } fcMc.filter = 'none';
   }
   if (strength <= 0.001) return;
   fcAc.setTransform(1, 0, 0, 1, 0, 0); fcAc.globalCompositeOperation = 'source-over'; fcAc.clearRect(0, 0, cw, ch);

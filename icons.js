@@ -38,6 +38,14 @@ const ICON_P = {
   eyeOff: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>',
   fit: '<path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  bucket: '<path d="M19 11L11 3 2.5 11.5a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0z"/><path d="M5 2l5 5"/><path d="M2.5 12.5h16"/><path d="M20 15s2 2.4 2 3.8a2 2 0 0 1-4 0c0-1.4 2-3.8 2-3.8z"/>',
+  lasso: '<path d="M7 22a5 5 0 0 1-2-4"/><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"/><circle cx="5" cy="16" r="2"/>',
+  move: '<path d="M12 2v20M2 12h20"/><path d="M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/>',
+  brush: '<path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L11 15.8 8.2 13z"/><path d="M7.5 14.5c-2 0-3.5 1.6-3.5 3.5 0 1.3-.8 2.2-2 2.5 1 1 2.6 1.5 4 1.5 2.5 0 4.5-2 4.5-4.5z"/>',
+  eraser: '<path d="M7 21h13"/><path d="M5.5 17.5L3 15a2 2 0 0 1 0-2.8L12.2 3a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L11.3 19.5a2 2 0 0 1-1.4.5H7.3a2 2 0 0 1-1.8-1.5z"/><path d="M8.5 7.5l8 8"/>',
+  crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+  resize: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  dup: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   check: '<path d="M20 6L9 17l-5-5"/>'
 };
@@ -54,7 +62,9 @@ const ICON_RULES = [
   ['#kfAll', 'diamond', { tip: 'Keyframe ekle', key: 'I' }], ['#kfPrev', 'chevL', { tip: 'Önceki' }], ['#kfNext', 'chevR', { tip: 'Sonraki' }],
   ['#i_creset,#i_ptreset,button[data-a="reset"]', 'reset', { tip: 'Sıfırla' }], ['#i_fxreset', 'reset'], ['#i_freeze', 'snow', { label: 'Dondur' }], ['#i_chpick', 'droplet'], ['#gFitB', 'fit'],
   ['#lyUp', 'up'], ['#lyDn', 'down'], ['#lyReset', 'rows'], ['.lye', t => t.includes('◌') ? 'eyeOff' : 'eye'],
-  ['#projGrid .px,#coverGrid .px', 'trash', { tip: 'Sil' }], ['#projGrid .pbk', 'history'],
+  ['#projGrid .px,#coverGrid .px,#imgGrid .px', 'trash', { tip: 'Sil' }],
+  ['#ieSave', 'save', { key: 'Ctrl+S' }], ['#ieKeys', 'keyboard'], ['#ieHome', 'grid'], ['#ieUndo', 'undo', { tip: 'Geri al', key: 'Ctrl+Z' }], ['#ieRedo', 'redo', { tip: 'Yinele', key: 'Ctrl+Y' }],
+  ['#iePng', 'download', { label: 'PNG', tip: 'PNG olarak dışa aktar' }], ['#ieJpg', 'download', { label: 'JPG', tip: 'JPG olarak dışa aktar' }], ['#projGrid .pbk', 'history'],
   ['#cvBack', 'back'], ['#cvFrame', 'film'], ['#cvProjFrame', 'clap'], ['#cvText', 'text', { tip: 'Metin' }], ['#cvAdd', 'imagePlus'], ['#cvBg', 'wand'], ['#cvSave', 'save'], ['#cvJpg', 'download', { label: 'JPG' }],
   ['.sfxAdd', 'plus', { tip: 'Ekle' }], ['.sfxX', 'x'], ['.sfxEd,.impEd', 'edit'], ['.sfxDel', 'trash', { tip: 'Sil' }], ['#sfxAddCustom', 'plus', { label: true }],
   ['.medPlay', t => t.includes('⏸') ? 'pause' : 'play'], ['.medX', 'x'], ['.medReset', 'reset', { tip: 'Sıfırla' }]

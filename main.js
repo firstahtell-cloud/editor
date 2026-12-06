@@ -67,7 +67,7 @@ function inside(base, p) { const r = path.resolve(base, p); return r.startsWith(
 function createWindow() {
   win = new BrowserWindow({
     width: 1500, height: 900, minWidth: 800, minHeight: 550,
-    backgroundColor: '#141416', autoHideMenuBar: true, title: 'Editor 4.0',
+    backgroundColor: '#141416', autoHideMenuBar: true, title: 'General Editor 5.0',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
   });
   win.removeMenu();
@@ -75,7 +75,7 @@ function createWindow() {
   const LOG = path.join(app.getPath('userData'), 'editor-log.txt');
   const lg = s => { try { fs.appendFileSync(LOG, new Date().toISOString() + ' ' + s + '\n'); } catch { } };
   try { if (fs.existsSync(LOG) && fs.statSync(LOG).size > 2e6) fs.unlinkSync(LOG); } catch { }
-  lg('BAŞLADI sürüm=4.0 dil=' + LANG + ' klasör=' + __dirname);
+  lg('BAŞLADI sürüm=5.0 dil=' + LANG + ' klasör=' + __dirname);
   win.webContents.on('console-message', (e, level, message, line, sourceId) => { if (level >= 2 || /^\[TANI\]/.test(message)) lg(`[${level}] ${message} (${String(sourceId).split('/').pop()}:${line})`); });
   win.webContents.on('preload-error', (e, p, err) => lg('PRELOAD HATA ' + err));
   win.webContents.on('render-process-gone', (e, d) => lg('RENDER ÇÖKTÜ ' + JSON.stringify(d)));
@@ -464,4 +464,20 @@ ipcMain.handle('bg:ensure', async () => {
 ipcMain.handle('bg:savePng', (e, data) => { const d = path.join(userDir(), 'kesik'); fs.mkdirSync(d, { recursive: true }); const p = path.join(d, Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.png'); fs.writeFileSync(p, Buffer.from(data)); return p; });
 ipcMain.handle('projs:backups', (e, id) => { try { const dir = bakDir(id); return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().reverse().map(f => { const d = readJSON(path.join(dir, f), null); return { file: f, time: +f.replace('.json', ''), name: d && d.name, clips: d && d.proj ? d.proj.tracks.reduce((n, t) => n + t.clips.length, 0) : 0 }; }); } catch { return []; } });
 ipcMain.handle('projs:restore', (e, id, file) => { try { const src = path.join(bakDir(id), path.basename(file)); if (!fs.existsSync(src)) return false; backupProj(id, true); const d = readJSON(src, null); if (!d) return false; d.updated = Date.now(); fs.writeFileSync(pfile(id), JSON.stringify(d)); return true; } catch { return false; } });
+// ---- Görsel projeleri (Genel Editör 4.5): images\<id>.json, katmanlar PNG olarak; son 10 kayıt yedeklenir ----
+const imgDir = () => { const d = path.join(userDir(), 'images'); fs.mkdirSync(d, { recursive: true }); return d; };
+const ifile = id => path.join(imgDir(), String(id).replace(/[^a-z0-9_-]/gi, '') + '.json');
+ipcMain.handle('imgs:list', () => fs.readdirSync(imgDir()).filter(f => f.endsWith('.json')).map(f => { const d = readJSON(path.join(imgDir(), f), null); return d && { id: d.id, name: d.name, w: d.w, h: d.h, thumb: d.thumb, updated: d.updated }; }).filter(Boolean).sort((a, b) => b.updated - a.updated));
+ipcMain.handle('imgs:load', (e, id) => readJSON(ifile(id), null));
+ipcMain.handle('imgs:save', (e, d) => {
+  const f = ifile(d.id);
+  try { if (fs.existsSync(f)) { const bd = path.join(imgDir(), 'yedekler', String(d.id).replace(/[^a-z0-9_-]/gi, '')); fs.mkdirSync(bd, { recursive: true }); fs.copyFileSync(f, path.join(bd, Date.now() + '.json')); const old = fs.readdirSync(bd).filter(x => x.endsWith('.json')).sort(); while (old.length > 10) fs.unlinkSync(path.join(bd, old.shift())); } } catch { }
+  d.updated = Date.now(); fs.writeFileSync(f, JSON.stringify(d)); return true;
+});
+ipcMain.handle('imgs:delete', (e, id) => { try { fs.unlinkSync(ifile(id)); } catch { } return true; });
+ipcMain.handle('img:export', async (e, { name, ext, data }) => {
+  const x = ext === 'jpg' ? 'jpg' : 'png';
+  const r = await dialog.showSaveDialog(win, { title: L('Görseli dışa aktar', 'Export image'), defaultPath: path.join(app.getPath('pictures'), String(name || 'gorsel').replace(/[<>:"/\\|?*]/g, '_') + '.' + x), filters: [{ name: x.toUpperCase(), extensions: [x] }] });
+  if (r.canceled || !r.filePath) return null; fs.writeFileSync(r.filePath, Buffer.from(data)); return r.filePath;
+});
 ipcMain.handle('app:quit', () => { allowClose = true; win.close(); });

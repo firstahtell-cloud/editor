@@ -155,8 +155,51 @@ const I18N_EN = {
   'Kendi ses dosyalarını ekle. Editör\'ün içine kopyalanır; ✎ ile nereden başlayıp biteceğini, sesini, hızını ve tonunu ayarlayabilirsin.': 'Add your own sound files. They are copied into the Editor; use ✎ to set where they start and end, their volume, speed and pitch.',
   'Ayarlarıyla eklenmiş klip': 'Clip saved with its settings', 'Düzenlenmiş': 'Edited', 'Dolaba ekle (ayarlarıyla)': 'Add to library (with settings)', 'Dolaba eklendi': 'Added to library',
   '"Sadece projeye ekle" dosyayı dolaba koymaz; doğrudan zaman çizelgesine ekler.': '"Add to project only" does not put the file in the library; it goes straight to the timeline.',
+  // ---- 4.5: Genel Editör, görsel düzenleyici ----
+  'Yeni görsel oluştur': 'Create new image', 'Henüz görsel yok. Aşağıdan yeni bir görsel oluştur.': 'No images yet. Create a new one below.', 'Görsel silinsin mi?': 'Delete image?',
+  'Yeni görsel': 'New image', 'Genişlik': 'Width', 'Yükseklik': 'Height', 'Beyaz': 'White', 'Siyah': 'Black', 'Saydam': 'Transparent', 'Kare': 'Square',
+  'Dikey (Shorts)': 'Vertical (Shorts)', 'Yatay (YouTube)': 'Landscape (YouTube)', 'Kapak (YouTube)': 'Thumbnail (YouTube)', 'Görsel adı': 'Image name',
+  'Seç / taşı': 'Select / move', 'Kalem': 'Pen', 'Fırça': 'Brush', 'Silgi': 'Eraser', 'Kırp': 'Crop', 'Uzaklaş': 'Zoom out', 'Yakınlaş': 'Zoom in', 'Katmanlar': 'Layers', 'Katman': 'Layer', 'kopya': 'copy',
+  'Yeni katman': 'New layer', 'Katmanı çoğalt': 'Duplicate layer', 'Katmanı sil': 'Delete layer', 'Bir yukarı': 'Move up', 'Bir aşağı': 'Move down', 'En az bir katman kalmalı': 'At least one layer must remain',
+  'Kalınlık': 'Thickness', '[ ve ] ile kalınlığı değiştir. Boşluk + sürükle: kaydır, tekerlek: yakınlaş.': 'Change size with [ and ]. Space + drag: pan, wheel: zoom.',
+  'Sürükleyerek taşı; çift tıkla düzenle.': 'Drag to move; double-click to edit.', 'Tuvale tıkla: yeni metin. Metne tıkla: seç ve düzenle.': 'Click the canvas: new text. Click a text: select and edit.',
+  'Kenar ve köşeleri sürükle ya da yeni bir alan çiz. Enter: uygula, Esc: iptal. Kırpma tüm katmanlara uygulanır.': 'Drag the edges and corners or draw a new area. Enter: apply, Esc: cancel. Cropping applies to all layers.',
+  'Seçili katmanı sürükleyerek taşı. Bir metne tıklarsan o katman seçilir.': 'Drag to move the selected layer. Clicking a text selects its layer.',
+  'Katmanı yeniden adlandır': 'Rename layer', 'Metin katmanına çizilemez, yeni katman açıldı': 'Cannot draw on a text layer; a new layer was added', 'Metin ekle': 'Add text', 'Metni düzenle': 'Edit text',
+  'Kırpıldı (Ctrl+Z ile geri alınır)': 'Cropped (Ctrl+Z to undo)', 'Görsel boyutu': 'Image size', 'Oranı koru': 'Keep ratio', 'Yöntem': 'Method', 'Görseli ölçekle': 'Scale image', 'Tuvali değiştir': 'Resize canvas',
+  '"Görseli ölçekle" her şeyi büyütüp küçültür. "Tuvali değiştir" içeriği ortada bırakıp kenarları genişletir ya da keser.': '"Scale image" scales everything. "Resize canvas" keeps the content centred and extends or trims the edges.',
+  'Kaydedilemedi': 'Could not save', 'PNG olarak dışa aktar': 'Export as PNG', 'JPG olarak dışa aktar': 'Export as JPG', 'Gönderi': 'Post',
+  // ---- 4.7: kova, kesme kalemi ----
+  'Kova': 'Bucket', 'Tüm katmanlar': 'All layers', 'Tolerans': 'Tolerance', 'Kesme kalemi': 'Cut-out pen', 'Kalem (nokta nokta)': 'Pen (point by point)', 'Serbest kement': 'Freehand lasso',
+  'Ekle / çıkar fırçası': 'Add / remove brush', 'Otomatik konu seç': 'Select subject', 'İşlem': 'Mode', 'Ekle': 'Add', 'Çıkar': 'Remove', 'Konuyu bul': 'Find subject', 'Yumuşat': 'Feather', 'Kenar': 'Edge',
+  'Kopyala': 'Copy', 'Kes': 'Cut', 'Tersine çevir': 'Invert', 'Temizle': 'Clear', 'Seçimi yeni katmana kopyala': 'Copy selection to a new layer', 'Seçimi yeni katmana kes (asıl resimden çıkar)': 'Cut selection to a new layer (removes it from the original)',
+  'Seçimi tersine çevir': 'Invert selection', 'Seçimi kaldır': 'Deselect', 'Önce bir alan seç': 'Select an area first', 'Seçim yeni katmana kesildi': 'Selection cut to a new layer', 'Seçim yeni katmana kopyalandı': 'Selection copied to a new layer',
+  'Konu aranıyor… (ilk seferde biraz sürer)': 'Finding subject… (takes a while the first time)', 'Konu seçildi; fırça ile düzeltebilirsin': 'Subject selected; refine it with the brush', 'Konu seçilemedi': 'Could not select subject', 'Kesik': 'Cutout',
+  'Tıklayarak nokta koy, sürükleyerek eğri yap. İlk noktaya tıkla ya da Enter: kapat. Noktaları sürükleyerek düzelt; Alt + nokta: eğriye çevir. Backspace: son noktayı sil.': 'Click to add points, drag to make curves. Click the first point or press Enter to close. Drag points to adjust; Alt + point: make it a curve. Backspace: delete the last point.',
+  'Basılı tutup alanın etrafını çiz; bırakınca kapanır. Alt: seçimden çıkar.': 'Hold and draw around the area; it closes when you release. Alt: remove from selection.',
+  'Seçime boyayarak ekle; Alt basılıyken boyayarak çıkar. [ ve ] ile boyut.': 'Paint to add to the selection; hold Alt to remove. [ and ] change the size.',
+  'Görseldeki kişiyi/karakteri bulur. Sonra fırça ile ince yerleri düzelt.': 'Finds the person/character in the image. Then refine the fine parts with the brush.',
+  'Tıkladığın yere benzer renkteki bitişik alanı doldurur. "Tüm katmanlar": başka katmandaki çizgileri sınır kabul eder. Seçim varsa yalnız seçimin içini doldurur.': 'Fills the connected area of similar colour where you click. "All layers": lines on other layers act as borders. With a selection, only its inside is filled.',
+  'Katman eklendi': 'Layer added', 'Dolap boş. + ile dosya ekle.': 'Library is empty. Add files with +.', 'Dolaba dosya ekle': 'Add files to library', 'Videodan kare seç…': 'Pick a frame from video…', 'Katman olarak ekle': 'Add as layer',
+  'Tıkla ya da tuvale sürükle: katman olarak ekle. Video: kare seç. Shift+A: ekle menüsü.': 'Click or drag onto the canvas: add as a layer. Video: pick a frame. Shift+A: add menu.',
+  'Görsel (dosyadan)…': 'Image (from file)…', 'Dolaptan görsel': 'Image from library', 'Videodan kare…': 'Frame from video…', 'Projeden kare (düzenlenmiş video)…': 'Frame from project (edited video)…', 'Yeni katman': 'New layer',
+  'Manyetik kement': 'Magnetic lasso', 'Görünüm': 'View', 'Seçili kırmızı': 'Selected red', 'Dışı kırmızı': 'Outside red', 'Dışı karart': 'Darken outside',
+  'Kenarda bir kez tıkla, sonra fareyi kenar boyunca gezdir: çizgi kendiliğinden kenara yapışır. Tıklayarak çapa koy. Başlangıca tıkla, çift tıkla ya da Enter: kapat. Backspace: son çapayı geri al.': 'Click once on an edge, then move the mouse along it: the line snaps to the edge by itself. Click to add anchors. Click the start, double-click or press Enter to close. Backspace: undo the last anchor.',
+  'Taşmayı azalt': 'Reduce spill', 'Arkasında görünmesini istediğin görseli bu katmanın altındaki katmana koy.': 'Put the image you want behind it on a layer below this one.',
+  'Kenar yumuşaklığı': 'Edge softness', 'Seçili katmanı büyüt / küçült': 'Scale selected layer', 'Yakınlaş / uzaklaş': 'Zoom in / out', 'Boşluk + sürükle': 'Space + drag', 'Görünümü kaydır': 'Pan view',
+  'Seçili katmanı sil': 'Delete selected layer', 'Katmanı kopyala / yapıştır': 'Copy / paste layer', 'Seçimi yeni katmana kes': 'Cut selection to a new layer', 'Fırça boyutu': 'Brush size', 'Katman kopyalandı': 'Layer copied', 'Kısayollar': 'Shortcuts',
+  'Dışı bulanık (netlik)': 'Blur outside (focus)', 'İçi bulanık (sansür)': 'Blur inside (censor)', 'İçi mozaik (sansür)': 'Mosaic inside (censor)', 'İçi renkli kutu (bant)': 'Solid box inside (bar)',
+  'Elips (yuvarlak)': 'Ellipse (round)', 'Fırça (boyayarak seç)': 'Brush (paint to select)', 'Boyamayı bitir': 'Finish painting', 'Fırçayla boya': 'Paint with brush', 'Fırça boyutu': 'Brush size', 'Maskeyi temizle': 'Clear mask',
+  'Mozaik boyutu': 'Mosaic size', 'Sansür': 'Censor', 'Sansür bloğu': 'Censor block', 'İçi bulanık': 'Blur inside', 'İçi mozaik': 'Mosaic inside', 'Siyah bant': 'Black bar', 'Fırçayla mozaik': 'Mosaic with brush', 'Fırçayla bulanık': 'Blur with brush',
+  'Bloğun altındaki her şey sansürlenir; üstündeki katmanlar etkilenmez. Konum, boyut ve gücü ◆ ile keyframe’leyerek hareket eden bir şeyi takip edebilirsin.': 'Everything below the block is censored; layers above are not affected. Keyframe position, size and strength with ◆ to follow something that moves.',
+  'Fırça: önizlemede boya; Alt basılıyken boyarsan siler. [ ve ] ile boyut, Esc: bitir.': 'Brush: paint on the preview; hold Alt to erase. [ and ] change size, Esc: finish.',
+  'Boş çizim katmanı': 'Empty drawing layer', 'Çizim': 'Drawing', 'Tuvali kırp': 'Crop canvas', 'Tuval boyutu': 'Canvas size',
+  '"Görseli ölçekle" her şeyi büyütüp küçültür (oran korunur). "Tuvali değiştir" içeriği ortada bırakıp kenarları genişletir ya da keser.': '"Scale image" scales everything (keeps ratio). "Resize canvas" keeps the content centred and extends or trims the edges.',
+  'Yatay çevir': 'Flip horizontal', 'Tuvale sığdır': 'Fit to canvas', 'Ortala': 'Center',
+  'Köşelerden sürükle: boyut. Üstteki yuvarlak: döndür (Shift: 15° adım). İçinden sürükle: taşı.': 'Drag corners: resize. Top circle: rotate (Shift: 15° steps). Drag inside: move.',
+  'Sürükle: paneli genişlet': 'Drag: resize panel', 'Sürükle: bölümleri boyutlandır': 'Drag: resize sections', 'Sürüm 5.0': 'Version 5.0',
   // ---- Ana ekran ----
-  'Sürüm': 'Version', 'Sürüm 4.0': 'Version 4.0', 'Yeni proje': 'New project'
+  'Sürüm': 'Version', 'Sürüm 5.0': 'Version 5.0', 'Genel Editör': 'General Editor', 'Yeni proje': 'New project'
 };
 // Değişken içeren yazılar: {} = herhangi bir parça (sırasıyla aktarılır)
 const I18N_PAT = [
@@ -246,5 +289,5 @@ function setLang(l) {
   try { window.api && window.api.setLang && window.api.setLang(l); } catch { }
   location.reload();
 }
-document.title = LANG === 'tr' ? 'Editör 4.0' : 'Editor 4.0';
+document.title = LANG === 'tr' ? 'Genel Editör 5.0' : 'General Editor 5.0';
 try { window.api && window.api.setLang && window.api.setLang(LANG); } catch { } // ana süreç (dosya diyalogları) aynı dili kullansın

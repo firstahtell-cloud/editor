@@ -284,14 +284,14 @@ function renderAt(t, c2 = ctx, preview = false, k = 1) {
   c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.filter = 'none';
   if (preview) { c2.fillStyle = '#0d0d10'; c2.fillRect(0, 0, c2.canvas.width, c2.canvas.height); setView0(c2); }
   else if (k !== 1) c2.setTransform(k, 0, 0, k, 0, 0);
-  c2.fillStyle = '#000'; c2.fillRect(0, 0, W, H);
+  if (typeof renderBg === 'function') renderBg(c2, preview); else { c2.fillStyle = '#000'; c2.fillRect(0, 0, W, H); } // görsel modunda damalı/saydam
   const ks = preview ? VIEW.s : k; // proje pikseli başına tuval pikseli
   const order = (typeof visualOrder === 'function' ? visualOrder() : proj.tracks.filter(tr => tr.kind === 'visual').flatMap(tr => tr.clips)).filter(c => active(c, t) && !c.hidden);
   if (typeof evalClip === 'function') for (let i = 0; i < order.length; i++) order[i] = evalClip(order[i], t - order[i].start); // değer keyframe'leri
-  const focus = order.filter(c => c.type === 'focus');
+  const focus = order.filter(c => c.type === 'focus' && (!c.p.kind || c.p.kind === 'focus')); // dışı bulanık bloklar birlikte; sansür blokları tek tek
   for (let i = order.length - 1; i >= 0; i--) { // alttan üste
     const c = order[i];
-    if (c.type === 'focus') { if (c === focus[0] && typeof applyFocus === 'function') applyFocus(c2, focus, t, preview, ks); continue; }
+    if (c.type === 'focus') { if (c.p.kind && c.p.kind !== 'focus') { if (typeof applyCensor === 'function') applyCensor(c2, c, t, preview, ks); } else if (c === focus[0] && typeof applyFocus === 'function') applyFocus(c2, focus, t, preview, ks); continue; }
     const lt = t - c.start, g = geomOf(c, t), T = trState(c, lt);
     if (typeof fxShake === 'function') fxShake(c, lt, T);
     const alpha = clamp(g.o * fadeMul(c, lt) * T.alpha, 0, 1);
@@ -827,7 +827,7 @@ async function saveProject(name) {
   if (!curId) curId = uid();
   curName = (name || curName || '').trim() || await defaultName(); $('#projName').value = curName;
   await window.api.projSave({ id: curId, name: curName, time, thumb: makeThumb(), proj });
-  dirty = false; status('Kaydedildi ✓'); setTimeout(() => status(''), 1500);
+  dirty = false; savedSig = JSON.stringify(proj); status('Kaydedildi ✓'); setTimeout(() => status(''), 1500);
 }
 function dialog({ title, text = '', input = null, buttons, html = '', wide = false }) {
   return new Promise(res => {
@@ -843,8 +843,11 @@ function dialog({ title, text = '', input = null, buttons, html = '', wide = fal
   });
 }
 // true => devam edilebilir
+let savedSig = null; // son kaydedilen hâl: değişmediyse çıkarken sorulmaz
 async function askSave() {
   if (playing) pause();
+  if (curId && savedSig === JSON.stringify(proj) && ($('#projName').value.trim() || curName) === curName) return true;
+  if (!curId && !allClips().length) return true;
   const r = await dialog({ title: 'Değişiklikler kaydedilsin mi?', text: curName ? `“${curName}” projesi` : 'Bu proje henüz kaydedilmedi.', buttons: [{ label: 'İptal', v: 'cancel', cls: 'ghost' }, { label: 'Kaydetme', v: 'no' }, { label: 'Kaydet', v: 'yes', cls: 'primary' }] });
   if (r.v === 'cancel') return false;
   if (r.v === 'no') return true;
@@ -852,7 +855,7 @@ async function askSave() {
   if (n.v === 'cancel') return false;
   await saveProject(n.text); return true;
 }
-const inEditor = () => $('#home').classList.contains('hidden');
+const inEditor = () => $('#home').classList.contains('hidden') && !document.body.classList.contains('imgmode'); // görsel düzenleyici açıkken video kısayolları çalışmaz
 async function showHome() {
   if (playing) pause(); closeAddMenu();
   $('#home').classList.remove('hidden');
@@ -887,18 +890,18 @@ function enterEditor() { $('#home').classList.add('hidden'); fitCanvas(); render
 async function openProject(id) {
   const d = await window.api.projLoad(id); if (!d) return;
   curId = d.id; curName = d.name; $('#projName').value = curName;
-  await loadProjectData(d.proj); enterEditor(); setTime(d.time || 0); dirty = false;
+  await loadProjectData(d.proj); enterEditor(); setTime(d.time || 0); dirty = false; savedSig = JSON.stringify(proj);
 }
 function newProjectStart() {
   mediaReset();
-  proj = newProject(); curId = null; curName = ''; $('#projName').value = ''; dirty = false; sel = null; time = 0; undoS.length = redoS.length = 0;
+  proj = newProject(); savedSig = null; curId = null; curName = ''; $('#projName').value = ''; dirty = false; sel = null; time = 0; undoS.length = redoS.length = 0;
   enterEditor(); refreshAll();
 }
 $('#bCreate').onclick = newProjectStart;
 $('#bHome').onclick = async () => { if (await askSave()) showHome(); };
 $('#projName').onchange = e => { curName = e.target.value.trim(); dirty = true; };
 $('#projName').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
-window.api.onCloseReq(async () => { if (exporting) return; if (!inEditor() || await askSave()) window.api.quit(); });
+window.api.onCloseReq(async () => { if (exporting) return; if (typeof ieOpenNow === 'function' && ieOpenNow()) { if (await ieClose()) window.api.quit(); return; } if (!inEditor() || await askSave()) window.api.quit(); });
 async function loadProjectData(data) {
   proj = data; if (!proj.fmt) proj.fmt = { w: 1080, h: 1920, fps: 30 }; sel = null; undoS.length = redoS.length = 0;
   for (const m of Object.values(proj.media || {})) if (!library.find(x => x.id === m.id)) library.push(m);
