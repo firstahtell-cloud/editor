@@ -197,9 +197,9 @@ const I18N_EN = {
   '"Görseli ölçekle" her şeyi büyütüp küçültür (oran korunur). "Tuvali değiştir" içeriği ortada bırakıp kenarları genişletir ya da keser.': '"Scale image" scales everything (keeps ratio). "Resize canvas" keeps the content centred and extends or trims the edges.',
   'Yatay çevir': 'Flip horizontal', 'Tuvale sığdır': 'Fit to canvas', 'Ortala': 'Center',
   'Köşelerden sürükle: boyut. Üstteki yuvarlak: döndür (Shift: 15° adım). İçinden sürükle: taşı.': 'Drag corners: resize. Top circle: rotate (Shift: 15° steps). Drag inside: move.',
-  'Sürükle: paneli genişlet': 'Drag: resize panel', 'Sürükle: bölümleri boyutlandır': 'Drag: resize sections', 'Sürüm 5.0': 'Version 5.0',
+  'Sürükle: paneli genişlet': 'Drag: resize panel', 'Sürükle: bölümleri boyutlandır': 'Drag: resize sections', 'Sürüm 5.1': 'Version 5.1',
   // ---- Ana ekran ----
-  'Sürüm': 'Version', 'Sürüm 5.0': 'Version 5.0', 'Genel Editör': 'General Editor', 'Yeni proje': 'New project'
+  'Sürüm': 'Version', 'Sürüm 5.1': 'Version 5.1', 'Genel Editör': 'General Editor', 'Yeni proje': 'New project'
 };
 // Değişken içeren yazılar: {} = herhangi bir parça (sırasıyla aktarılır)
 const I18N_PAT = [
@@ -289,5 +289,5 @@ function setLang(l) {
   try { window.api && window.api.setLang && window.api.setLang(l); } catch { }
   location.reload();
 }
-document.title = LANG === 'tr' ? 'Genel Editör 5.0' : 'General Editor 5.0';
+document.title = LANG === 'tr' ? 'Genel Editör 5.1' : 'General Editor 5.1';
 try { window.api && window.api.setLang && window.api.setLang(LANG); } catch { } // ana süreç (dosya diyalogları) aynı dili kullansın

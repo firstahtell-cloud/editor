@@ -67,7 +67,7 @@ function inside(base, p) { const r = path.resolve(base, p); return r.startsWith(
 function createWindow() {
   win = new BrowserWindow({
     width: 1500, height: 900, minWidth: 800, minHeight: 550,
-    backgroundColor: '#141416', autoHideMenuBar: true, title: 'General Editor 5.0',
+    backgroundColor: '#141416', autoHideMenuBar: true, title: 'General Editor 5.1',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
   });
   win.removeMenu();
@@ -75,7 +75,7 @@ function createWindow() {
   const LOG = path.join(app.getPath('userData'), 'editor-log.txt');
   const lg = s => { try { fs.appendFileSync(LOG, new Date().toISOString() + ' ' + s + '\n'); } catch { } };
   try { if (fs.existsSync(LOG) && fs.statSync(LOG).size > 2e6) fs.unlinkSync(LOG); } catch { }
-  lg('BAŞLADI sürüm=5.0 dil=' + LANG + ' klasör=' + __dirname);
+  lg('BAŞLADI sürüm=5.1 dil=' + LANG + ' klasör=' + __dirname);
   win.webContents.on('console-message', (e, level, message, line, sourceId) => { if (level >= 2 || /^\[TANI\]/.test(message)) lg(`[${level}] ${message} (${String(sourceId).split('/').pop()}:${line})`); });
   win.webContents.on('preload-error', (e, p, err) => lg('PRELOAD HATA ' + err));
   win.webContents.on('render-process-gone', (e, d) => lg('RENDER ÇÖKTÜ ' + JSON.stringify(d)));
